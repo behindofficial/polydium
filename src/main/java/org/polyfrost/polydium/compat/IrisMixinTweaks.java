@@ -1,0 +1,36 @@
+package org.polyfrost.polydium.compat;
+
+import com.bawnorton.mixinsquared.adjuster.tools.AdjustableAnnotationNode;
+import com.bawnorton.mixinsquared.api.MixinAnnotationAdjuster;
+import com.bawnorton.mixinsquared.api.MixinCanceller;
+//? if >= 26.2 {
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+//?} else if >= 1.21.8 {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+*///?}
+import net.fabricmc.loader.api.FabricLoader;
+import org.objectweb.asm.tree.MethodNode;
+
+import java.util.List;
+
+public final class IrisMixinTweaks implements MixinCanceller, MixinAnnotationAdjuster {
+    private static final String COMPAT_PACKAGE = "org.polyfrost.polydium.mixin.client.perf.iris.";
+    private static final boolean IRIS = FabricLoader.getInstance().isModLoaded("iris");
+
+    @Override
+    public boolean shouldCancel(List<String> targetClassNames, String mixinClassName) {
+        return !IRIS && mixinClassName.startsWith(COMPAT_PACKAGE);
+    }
+
+    @Override
+    public AdjustableAnnotationNode adjust(List<String> targetClassNames, String mixinClassName, MethodNode handlerNode, AdjustableAnnotationNode annotationNode) {
+        //? if >= 1.21.8 && iris {
+        if (mixinClassName.equals("net.irisshaders.iris.mixin.vertices.immediate.MixinBufferSource")
+                && handlerNode.name.equals("iris$redirectBegin")
+                && annotationNode.is(/*? if >= 26.2 {*/WrapMethod/*?} else {*//*WrapOperation*//*?}*/.class)) {
+            return null;
+        }
+        //?}
+        return annotationNode;
+    }
+}

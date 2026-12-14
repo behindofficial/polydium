@@ -1,0 +1,49 @@
+## Unreleased changes
+- Fixed Iris shaders rendering the world washed out on Minecraft 1.21.1 unless F3 or a highlighted inventory slot was on screen
+- Dropped support for Iris versions older than 1.12 on Minecraft 26.3
+- Fixed broken shaderpack lighting and shadows with Iris on Vulkan on Minecraft 26.3 (#185)
+
+## 1.4.43
+- Fixed the game sitting at 1 FPS after raising render distance, and stutter when loading chunks, on Intel GPUs with Mesa (Linux) OpenGL
+- Added support for Iris on Minecraft 26.4
+- Fixed stale overlapping GUI item icons, a crash on Intel and missing shaderpack shadows on RADV with Iris on Vulkan
+- Fixed a Vulkan crash while typing commands
+- Fixed a crash after Save and Quit on Minecraft 26.3
+- Fixed a crash with Vitrail on Minecraft 26.3
+- Fixed a Vulkan crash with RenderScale on Minecraft 26.3
+- Fixed a Vulkan crash with Salt's SSAA and upscaling
+- Fixed Alt+Tab showing the last frame instead of the desktop in exclusive fullscreen on Vulkan
+- Fixed Cubes Without Borders switching players from Borderless to Exclusive fullscreen
+- Fixed clicks being dropped during resource reloads on the title screen
+- Ported Noxesium's vanilla bug fixes (piston AO flicker, rider teleport desync, MC-301281, mouse button resync, MC-577, creative tab page clamp)
+- Faster model loading on item-heavy resource packs
+- Occlusion culling reacts sooner when a block is close to the camera
+- Capture-Friendly Borderless now states its FPS cost
+
+## 1.4.42
+- Sodium Extra's FPS counter no longer does work until its overlay is turned on
+
+## 1.4.41
+- Fixed Minecraft 26.4 resetting Vulkan to Default in a shared options.txt, which made older versions fall back to OpenGL. Instances that were already reset get Vulkan back once
+- Fixed a crash on startup with CWB on Minecraft 26.4
+- Fixed a crash on startup with zakoopt
+- Fixed Essential crashing on Vulkan on Minecraft 1.21.11 and 26.1
+- Fixed a crash on Minecraft 26.2 with Vulkan when a resource pack shader fails to compile
+
+## 1.4.40
+- Added support for Minecraft 26.4, including Sodium 0.9.4 but not Iris yet
+- Improved recovery when the game didn't finish starting on Vulkan
+
+## 1.4.39
+- Fixed a crash on Vulkan when a resource pack shader fails to compile
+
+## 1.4.38
+- Added support for Sodium 0.9.4 on Minecraft 26.1.2 and 26.2, and Sodium 0.8.14 on Minecraft 1.21.1
+- Improved particle rendering performance by collecting large particle groups on several threads
+- Improved entity rendering performance
+- Improved OpenGL performance on Minecraft 26.3 by skipping redundant framebuffer switches
+- Added an option to keep persistent buffers on NVIDIA with OpenGL on Minecraft 26.3 (off by default)
+
+## 1.4.37
+- Fixed a crash on OpenGL with mods that use Render Chest for glow such as SBO, Skyblocker, and SkyHanni
+- Fixed glow from mods that use Render Chest such as SBO, Skyblocker, and SkyHanni not working
