@@ -90,10 +90,10 @@ configurations.all {
     }
 }
 
-// 1.20.4 runs on Java 17; 26.x is Java 25, the rest Java 21
+// 26.x is Java 25, the rest (incl. the 1.20.4 port, whose OneConfig design-ui
+// dependency is Java 21 bytecode) is Java 21
 val javaVersion = when {
     stonecutter.current.parsed >= "26.1" -> 25
-    stonecutter.current.parsed < "1.21.1" -> 17
     else -> 21
 }
 
