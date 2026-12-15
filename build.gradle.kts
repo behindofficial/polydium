@@ -211,7 +211,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:${property("deps.junit")}")
     testImplementation("net.fabricmc:fabric-loader-junit:$fabricLoaderVersion")
 
-    errorprone("com.google.errorprone:error_prone_core:${property("deps.errorprone")}")
+    // Error Prone removed: its javac plugin needs a JDK 21+ runtime, breaking the Java 17 toolchain
 }
 
 spotless {
