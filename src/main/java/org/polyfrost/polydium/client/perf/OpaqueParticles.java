@@ -55,7 +55,7 @@ public final class OpaqueParticles {
         }
     };
     ^///?} else {
-    /*public static final ParticleRenderType TERRAIN_SHEET = new ParticleRenderType() {
+    /^public static final ParticleRenderType TERRAIN_SHEET = new ParticleRenderType() {
         @Override
         public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
             RenderSystem.disableBlend();
@@ -74,7 +74,7 @@ public final class OpaqueParticles {
             return "POLYDIUM_TERRAIN_SHEET_OPAQUE";
         }
     };
-    *///?}
+    ^///?}
 
     //? if < 1.21.10 {
     /^// The engine groups a particle by this type once, when it is added, so a subclass that fades later could never leave the opaque group. Only exact vanilla classes, which never fade, qualify.
