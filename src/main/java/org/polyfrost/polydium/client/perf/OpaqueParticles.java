@@ -39,9 +39,8 @@ public final class OpaqueParticles {
         }
         return layer;
     }
-    //?} else {
+    //?} elif >= 1.21.1 {
     /^public static final ParticleRenderType TERRAIN_SHEET = new ParticleRenderType() {
-        //? if >= 1.21.1 {
         @Override
         public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
             RenderSystem.disableBlend();
@@ -49,8 +48,15 @@ public final class OpaqueParticles {
             RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
             return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         }
-        //?} else {
-        /*@Override
+
+        @Override
+        public String toString() {
+            return "POLYDIUM_TERRAIN_SHEET_OPAQUE";
+        }
+    };
+    ^///?} else {
+    /*public static final ParticleRenderType TERRAIN_SHEET = new ParticleRenderType() {
+        @Override
         public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
             RenderSystem.disableBlend();
             RenderSystem.depthMask(true);
@@ -62,14 +68,13 @@ public final class OpaqueParticles {
         public void end(Tesselator tesselator) {
             BufferUploader.drawWithShader(tesselator.end());
         }
-        *///?}
 
         @Override
         public String toString() {
             return "POLYDIUM_TERRAIN_SHEET_OPAQUE";
         }
     };
-    ^///?}
+    *///?}
 
     //? if < 1.21.10 {
     /^// The engine groups a particle by this type once, when it is added, so a subclass that fades later could never leave the opaque group. Only exact vanilla classes, which never fade, qualify.
