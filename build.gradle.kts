@@ -213,7 +213,10 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:${property("deps.junit")}")
     testImplementation("net.fabricmc:fabric-loader-junit:$fabricLoaderVersion")
 
-    errorprone("com.google.errorprone:error_prone_core:${property("deps.errorprone")}")
+    // Error Prone's javac plugin needs a JDK 21+ runtime; skip it on the Java 17 node
+    if (javaVersion != 17) {
+        errorprone("com.google.errorprone:error_prone_core:${property("deps.errorprone")}")
+    }
 }
 
 spotless {
