@@ -8,7 +8,6 @@ import groovy.json.JsonOutput
 import net.fabricmc.loom.api.LoomGradleExtensionAPI
 import net.fabricmc.loom.task.NestJarsAction
 import net.fabricmc.loom.task.prod.ClientProductionRunTask
-import net.ltgt.gradle.errorprone.errorprone
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -20,7 +19,6 @@ plugins {
     id("dev.kikugie.loom-back-compat")
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
     id("dev.detekt") version "2.0.0-alpha.6"
-    id("net.ltgt.errorprone") version "5.1.1"
     id("com.diffplug.spotless") version "8.11.0"
     checkstyle
 }
@@ -224,18 +222,7 @@ spotless {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    // Error Prone needs a JDK 21+ javac; the 1.20.4 node compiles with a Java 17 toolchain,
-    // so its checks (and the -Xplugin compiler arg the plugin adds) are dropped there.
-    if (javaVersion != 17) {
-        options.errorprone {
-            disableAllChecks = true
-            error("UnnecessarilyFullyQualified")
-        }
-    } else {
-        doFirst {
-            options.compilerArgs.removeAll { it.startsWith("-Xplugin:ErrorProne") }
-        }
-    }
+    // Error Prone removed (see dependencies): its javac plugin breaks the Java 17 toolchain
 
     val sourceSetName = sourceSets.find { it.compileJavaTaskName == name }!!.name
     finalizedBy("checkstyle${sourceSetName.capitalize()}")
