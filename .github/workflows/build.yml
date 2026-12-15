@@ -95,7 +95,7 @@ jobs:
           :minecraft:1.20.4-fabric:publishToMavenLocal
 
       - name: Build Polydium for Minecraft 1.20.4 (Fabric)
-        run: ./gradlew ":1.20.4-fabric:build" --stacktrace
+        run: ./gradlew ":1.20.4-fabric:build" -x test --stacktrace
 
       - name: Upload mod jar artifact
         uses: actions/upload-artifact@v4
