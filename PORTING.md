@@ -24,8 +24,8 @@ port focuses on build wiring and the systematic breaks; see "Known risk areas".
   without them on 1.20.4. Re-adding them later means pinning era versions
   (Sodium `mc1.20.4-0.5.x-fabric`, Iris `1.7.x+1.20.4-fabric`) and branching the
   compat code where their APIs moved.
-- `build.gradle.kts`: Java target **17** for this node; Error Prone skipped on the
-  17 toolchain (needs JDK 21+ javac); mixin configs rewritten `JAVA_21` → `JAVA_17`;
+- `build.gradle.kts`: Java target **21** for this node (retargeted during the
+  first CI builds: OneConfig's `design-ui` 0.1.0 is Java 21 bytecode);
   `fabric.mod.json` now expands `java_version` instead of hardcoding `>=21`.
 - The Vulkan backport remains excluded for `<1.21.11` by the existing build logic.
 
@@ -73,8 +73,17 @@ Everything else already falls through `<1.21.x` branches shared with 1.21.1
 
 1. Publish `../polycompose`, `../oneconfig` (and `../evergreenhud` if wanted) to
    Maven Local.
-2. `./gradlew ":1.20.4-fabric:build"` (JDK 21+ for Gradle; node targets Java 17
-   via the Adoptium toolchain).
+2. `./gradlew ":1.20.4-fabric:build"` (JDK 25 for the Gradle daemon in CI; node
+   targets Java 21 via the Adoptium toolchain).
+
+First-build fixes: `MeshData` → `BufferBuilder.RenderedBuffer` (nested
+`SortState`/`DrawState` stay on `BufferBuilder`) for `<1.21.1`; perf mixins
+needing `ByteBufferBuilder`/`SectionCompiler` (1.21.1+), `SyncedDataHolder`
+(1.21.4+), per-model pose resets (<1.21.1 has neither reset API) and Fabric's
+`itemgroup` client API gated out on 1.20.4 (source + mixins json); Sodium
+gpuprofile mixins added to the no-Sodium exclusion list; 1.20.4
+`ParticleRenderType` (`begin(BufferBuilder, …)` + `end(Tesselator)`) branched in
+`OpaqueParticles`.
 3. Confirm Loader `0.16.10` / Fabric API `0.97.0+1.20.4` resolve.
 4. Launch once and read the mixin log for failed targets; fix or `require = 0`
    them per "Known risk areas".
