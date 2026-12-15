@@ -125,10 +125,11 @@ stonecutter parameters {
                 replace("com/mojang/${new.replace('.', '/')}", "com/mojang/${old.replace('.', '/')}")
             }
         }
-        // MeshData is BufferBuilder.RenderedBuffer before 1.21.1
+        // MeshData is BufferBuilder.RenderedBuffer before 1.21.1 (SortState sits on BufferBuilder itself)
         string(eval(current.version, "< 1.21.1", "> 1.8.9")) {
             replace("Lcom/mojang/blaze3d/vertex/MeshData;", "Lcom/mojang/blaze3d/vertex/BufferBuilder\$RenderedBuffer;")
             replace("import com.mojang.blaze3d.vertex.MeshData;", "import com.mojang.blaze3d.vertex.BufferBuilder;")
+            replace("MeshData.SortState", "BufferBuilder.SortState")
             replace("MeshData", "BufferBuilder.RenderedBuffer")
         }
     }
