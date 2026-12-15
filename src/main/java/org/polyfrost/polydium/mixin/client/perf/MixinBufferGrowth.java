@@ -1,5 +1,7 @@
 package org.polyfrost.polydium.mixin.client.perf;
 
+//? if >= 1.21.1 {
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import org.polyfrost.polydium.client.perf.BufferGrowth;
@@ -27,3 +29,4 @@ public abstract class MixinBufferGrowth {
     }
     *///?}
 }
+//?}

@@ -1,5 +1,7 @@
 package org.polyfrost.polydium.mixin.client.perf;
 
+//? if >= 1.21.4 {
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.network.syncher.SyncedDataHolder;
@@ -24,3 +26,4 @@ public abstract class MixinSyncedDataStore {
             copy.polydium$storeSyncedValue(dataItem.getAccessor(), value);
     }
 }
+//?}

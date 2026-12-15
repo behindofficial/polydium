@@ -1,5 +1,7 @@
 package org.polyfrost.polydium.mixin.client.perf;
 
+//? if >= 1.21.1 {
+
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
@@ -38,3 +40,4 @@ public abstract class MixinEnclosedFluid {
         return !EnclosedFluid.enclosed(level, pos, fluidState, neighbor);
     }
 }
+//?}

@@ -30,7 +30,7 @@ public abstract class MixinModelPoseReset {
         return Collections.emptyIterator();
     }
 }
-//?} else {
+//?} elif >= 1.21.1 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.model.AllayModel;
@@ -70,4 +70,7 @@ public abstract class MixinModelPoseReset {
         return Stream.empty();
     }
 }
-*///?}
+*///?} else {
+    /*// Model.resetPose arrived in 1.21.4 and the per-model getAllParts reset in 1.21.1;
+      // neither exists on 1.20.4, so this mixin is a no-op there.
+    *///?}

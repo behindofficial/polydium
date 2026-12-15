@@ -135,7 +135,7 @@ if (!vulkanBackport) sourceSets.main {
 }
 
 if (!sodium) {
-    sourceSets.main { java.exclude("org/polyfrost/polydium/mixin/client/perf/sodium/**", "org/polyfrost/polydium/mixin/client/perf/sodiumextra/**") }
+    sourceSets.main { java.exclude("org/polyfrost/polydium/mixin/client/perf/sodium/**", "org/polyfrost/polydium/mixin/client/perf/sodiumextra/**", "org/polyfrost/polydium/mixin/client/perf/gpuprofile/MixinGpuProfileSodiumGl.java", "org/polyfrost/polydium/mixin/client/perf/gpuprofile/MixinGpuProfileSodiumPass.java") }
     sourceSets.test { kotlin.exclude("**/OcclusionCarveTest.kt", "**/OcclusionUnionTest.kt") }
 }
 if (!iris) {

@@ -1,5 +1,7 @@
 package org.polyfrost.polydium.client.perf;
 
+//? if >= 1.21.1 {
+
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import org.polyfrost.polydium.mixin.client.perf.ParticleBufferBuilderAccessor;
@@ -98,3 +100,4 @@ public final class DirectVertexBuffers {
         return sodium;
     }
 }
+//?}

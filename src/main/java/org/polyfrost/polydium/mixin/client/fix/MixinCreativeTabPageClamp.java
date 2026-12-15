@@ -1,5 +1,7 @@
 package org.polyfrost.polydium.mixin.client.fix;
 
+//? if >= 1.21.1 {
+
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //? if >= 26.1 {
@@ -21,3 +23,4 @@ public abstract class MixinCreativeTabPageClamp {
         return Math.max(0, Math.min(original.call(tab), pages - 1));
     }
 }
+//?}
