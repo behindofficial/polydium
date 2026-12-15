@@ -443,7 +443,11 @@ public final class OutlineScissor {
 
     private static boolean isVanillaChain() {
         for (String file : VANILLA_FILES) {
+            //? if >= 1.21.2 {
             Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(Identifier.withDefaultNamespace(file));
+            //?} else {
+            /*Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation(file));
+            *///?}
             if (resource.isPresent() && !resource.get().sourcePackId().equals(BuiltInPackSource.VANILLA_ID))
                 return false;
         }

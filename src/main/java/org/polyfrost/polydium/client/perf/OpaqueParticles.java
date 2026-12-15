@@ -60,13 +60,13 @@ public final class OpaqueParticles {
         public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
             RenderSystem.disableBlend();
             RenderSystem.depthMask(true);
-            textureManager.bindTexture(TextureAtlas.LOCATION_BLOCKS);
+            RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
             bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         }
 
         @Override
         public void end(Tesselator tesselator) {
-            BufferUploader.drawWithShader(tesselator.end());
+            tesselator.end();
         }
 
         @Override

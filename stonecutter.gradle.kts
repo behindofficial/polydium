@@ -133,11 +133,8 @@ stonecutter parameters {
             replace("MeshData.DrawState", "BufferBuilder.DrawState")
             replace("MeshData", "BufferBuilder.RenderedBuffer")
         }
-        // withDefaultNamespace only exists from 1.21.2; older versions use the single-arg constructor
-        string(eval(current.version, "< 1.21.2", "> 1.8.9")) {
-            replace("ResourceLocation.withDefaultNamespace(", "ResourceLocation(")
-            replace("Identifier.withDefaultNamespace(", "Identifier(")
-        }
+        // withDefaultNamespace sites are branched in-source (a swap here collides
+        // with the identifier swap above when generating for <1.21.11)
     }
 }
 
