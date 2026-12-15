@@ -72,6 +72,12 @@ jobs:
         working-directory: polycompose
         run: ./gradlew :1.20.4-fabric:publishToMavenLocal :core:publishToMavenLocal :compose-ui:publishToMavenLocal
 
+      # OneConfig's shared sources are committed in the 26.x state; switch
+      # them to 1.20.4 before publishing (Stonecutter 0.10 controller project)
+      - name: Switch OneConfig Stonecutter to 1.20.4-fabric
+        working-directory: oneconfig
+        run: ./gradlew stonecutterSwitchTo1.20.4-fabric || ./gradlew :minecraft:stonecutterSwitchTo1.20.4-fabric
+
       - name: Publish OneConfig 1.20.4 (modules + mod) to Maven Local
         working-directory: oneconfig
         run: >-
