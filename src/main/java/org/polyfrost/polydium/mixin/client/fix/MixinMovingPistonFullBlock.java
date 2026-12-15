@@ -13,8 +13,9 @@ public abstract class MixinMovingPistonFullBlock extends BaseEntityBlock {
         super(properties);
     }
 
+    // public: isCollisionShapeFullBlock is public on 1.20.4 (protected from 1.21.x; widening is fine)
     @Override
-    protected boolean isCollisionShapeFullBlock(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean isCollisionShapeFullBlock(BlockState state, BlockGetter level, BlockPos pos) {
         return false;
     }
 }
